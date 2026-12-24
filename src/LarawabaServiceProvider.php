@@ -1,32 +1,36 @@
 <?php
+
 namespace Junandia\Larawaba;
 
 use Illuminate\Support\ServiceProvider;
 
 class LarawabaServiceProvider extends ServiceProvider
 {
-    public function boot()
+    public function register(): void
     {
-        // Pastikan file routes/api.php benar-benar ada di luar folder src
-        $path = __DIR__.'/../routes/api.php';
-        
-        if (file_exists($path)) {
-            $this->loadRoutesFrom($path);
-        } else {
-            // Ini untuk debugging: jika file tidak ketemu, akan muncul di log
-            \Log::error("File rute SDK tidak ditemukan di: " . $path);
-        }
-    }
+        $this->mergeConfigFrom(__DIR__.'/../config/whatsapp.php', 'whatsapp');
 
-    public function register()
-    {
         // Mendaftarkan class utama ke container
         $this->app->singleton(WhatsAppClient::class, function ($app) {
+            $config = $app->make('config');
+
             return new WhatsAppClient(
-                config('whatsapp.api_token') ?? env('WABA_TOKEN'),
-                config('whatsapp.phone_number_id') ?? env('WABA_PHONE_ID'),
-                config('whatsapp.version') ?? env('WABA_GRAPH_VERSION')
+                $config->get('whatsapp.api_token'),
+                $config->get('whatsapp.phone_number_id'),
+                $config->get('whatsapp.version'),
+                (int) ($config->get('whatsapp.timeout') ?: 30)
             );
         });
+    }
+
+    public function boot(): void
+    {
+        $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
+
+        if ($this->app->runningInConsole()) {
+            $this->publishes([
+                __DIR__.'/../config/whatsapp.php' => config_path('whatsapp.php'),
+            ], 'larawaba-config');
+        }
     }
 }
