@@ -1,12 +1,8 @@
 {
-    "name": "junandia/larawaba",
-    "description": "Simple WhatsApp Business SDK for Laravel applications.",
-    "type": "library",
-    "license": "MIT",
     "authors": [
         {
-            "name": "Rismawan Junandia",
-            "email": "rismawan.email@gmail.com"
+            "email": "rismawan.email@gmail.com",
+            "name": "Rismawan Junandia"
         }
     ],
     "autoload": {
@@ -14,6 +10,12 @@
             "Junandia\\Larawaba\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Junandia\\Larawaba\\Tests\\": "tests/"
+        }
+    },
+    "description": "Simple WhatsApp Business SDK for Laravel applications.",
     "extra": {
         "laravel": {
             "providers": [
@@ -21,12 +23,32 @@
             ]
         }
     },
-    "require": {
-        "php": "^8.1",
-        "illuminate/http": "^9.0|^10.0|^11.0",
-        "illuminate/support": "^9.0|^10.0|^11.0",
-        "illuminate/routing": "^9.0|^10.0|^11.0"
-    },
+    "keywords": [
+        "laravel",
+        "whatsapp",
+        "whatsapp-business",
+        "waba",
+        "meta",
+        "webhook"
+    ],
+    "license": "MIT",
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "name": "junandia/larawaba",
+    "prefer-stable": true,
+    "require": {
+        "illuminate/events": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/http": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/queue": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/routing": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^7.0|^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^9.5|^10.5|^11.0|^12.0"
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    },
+    "type": "library"
 }
